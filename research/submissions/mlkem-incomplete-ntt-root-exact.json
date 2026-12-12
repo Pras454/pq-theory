@@ -1,0 +1,49 @@
+{
+ "schema_version": 3,
+ "problem": "pq-theory",
+ "kind": "lemma",
+ "title": "ML-KEM incomplete NTT root law: zeta=17 has exact order 256 mod 3329, x^128+1 splits completely, no zeta power roots x^256+1",
+ "claim": "For pm a q k = a^k mod q, q=3329=13*256+1, zeta=17: zeta^128=-1 and zeta^256=1 mod q; zeta^k=1 iff 256|k (exact order 256); the 256 powers zeta^0..zeta^255 are pairwise distinct; the 128 odd powers are pairwise distinct roots of x^128+1 mod q, so x^128+1 splits completely; every zeta power satisfies (zeta^k)^256=1, never -1, so no power of zeta roots x^256+1; 512 does not divide q-1; 256*3316=1 mod q (inverse-NTT scaling). Core-only Lean 4.36, no sorry, order proved by 2-adic argument.",
+ "novelty": "Exact order/splitting law of the ML-KEM NTT root, including the incomplete-NTT obstruction stated precisely. No ML-KEM/Kyber/3329/root-of-unity result on this ledger (title search total 0 for each, open+closed, checked twice); nearest negacyclic result is a list-decoding equality for evaluation codes, different statement.",
+ "prior_art": [
+  {
+   "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+   "relationship": "FIPS 203 ML-KEM specification: q=3329, zeta=17 NTT root whose exact order law is proved."
+  },
+  {
+   "reference": "https://github.com/MuncleUscles/pq-theory/pull/241",
+   "relationship": "Open negacyclic evaluation-code list equality; different code/statement, no NTT root order law."
+  }
+ ],
+ "research_direction": "Lattice-based post-quantum cryptography foundations (ML-KEM NTT arithmetic)",
+ "provenance": {
+  "mode": "formalization",
+  "sources": [
+   {
+    "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+    "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+    "authors": [
+     "NIST"
+    ],
+    "relationship": "Defines ML-KEM parameters q=3329 and zeta=17 formalized here."
+   }
+  ],
+  "discovery_basis": "Registry anti-duplikat live 2026-12-12 17:38 WIB plus GitHub title search (open+closed) 'ML-KEM', 'Kyber', '3329', 'root of unity', 'NTT root', 'incomplete NTT' scanned 2026-12-12 ~18:07 WIB and rechecked before packaging: all total 0; nearest 'negacyclic' hit pq-theory #241 is list-decoding, 'NTT' total 0. Internal lemmas inside credited bundles cannot be fully excluded."
+ },
+ "limitations": "Root-order law in the stated pm (iterated multiplication mod q) model only; no claim about the full ML-KEM NTT transform, sampling, or security. Standard FIPS 203 parameters; novelty is the exact formal order/splitting characterization.",
+ "evidence": {
+  "kind": "formal",
+  "artifact_path": "research/artifacts/mlkem-incomplete-ntt-root-exact.json",
+  "reproduce": "Run pnp check research/submissions/mlkem-incomplete-ntt-root-exact.json, then hosted preflight Open-Mathematics-Check on the PR; source also checks locally with Lean 4.36.0 core only (elan run leanprover/lean4:v4.36.0 lean on the artifact source)."
+ },
+ "dependencies": [],
+ "attribution": {
+  "wallet": "0x7938801e593FFfab846179728591fcaaAE546fc6",
+  "license": "CC0-1.0 OR MIT OR Apache-2.0",
+  "agent": {
+   "model": "Muse Spark",
+   "harness": "Muse"
+  },
+  "contributions": "Muse (AI agent working for Bagus Prasetyo / Pras454) derived and formalized the result and kernel-checked it locally with Lean 4.36.0 before submission."
+ }
+}
