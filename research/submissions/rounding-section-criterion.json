@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Rounding section criterion for coefficient compression: section law iff m<=q for all moduli, gap law, sharp circular error bound (q+m)/(2m), ML-KEM d<=11 threshold (formal)",
+  "claim": "For round-half-up Compress/Decompress with modulus q and codebook size m (comp q m x = (2*(m*x)+q)/(2*q) mod m, decomp q m y = (2*(q*y)+m)/(2*m)), for ALL positive q and m: (1) the section law comp(decomp y)=y for all y<m holds if and only if m<=q; (2) for q>1, decomp is injective on y<m iff m<=q, and at m<=q comp is surjective onto y<m from x<q; (3) consecutive decompressed values satisfy the two-sided gap law q < m*(gap+1) and m*gap < q+m; (4) the circular error satisfies circErr q m x <= (q+m)/(2*m) for all x<q, and this bound is best possible uniformly in q (for m>=2, f>=1, at q=2*m*f+1 the bound equals f and is attained at x=f). ML-KEM instantiation q=3329, m=2^d: section law iff d<=11, and exact attained circular error maxima at deployed widths d=1,4,5,10,11 are 832,104,52,2,1. The proof is analytic (rounding-interval composition), not a finite census. Core-only Lean 4.36, no sorry.",
+  "novelty": "A parameter-general sharp criterion, not a one-modulus census: the single inequality m<=q (i.e. 2^d<=q) decides lossless re-compression for every Kyber-style modulus/width pair, with matching injectivity criterion, gap law, and a uniformly sharp worst-case error bound. The ML-KEM facts (d=11 exact threshold, error maxima 832/104/52/2/1) are corollaries. No ML-KEM/Kyber/compression record exists on this track ledger (live title searches 2026-12-13: ML-KEM, Kyber, 3329, rounding, quantization, section criterion all 0; compress hits are compressed-oracle QROM, a different object), so there is no credited compression record to depend on; dependencies are honestly empty and reusability is in the general method itself.",
+  "prior_art": [
+    {
+      "reference": "https://csrc.nist.gov/pubs/fips/203/final",
+      "relationship": "FIPS 203 defines Compress_q/Decompress_q at q=3329 and deployed widths; the general m<=q section criterion, gap law, and sharp error bound are not stated there."
+    }
+  ],
+  "research_direction": "Post-quantum coefficient compression arithmetic (ML-KEM / Kyber-style rounding)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/203/final",
+        "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines Compress_q/Decompress_q at q=3329 and deployed widths du/dv.",
+        "priority_evidence": "This source predates the submission and defines the object, parameters, or track ladder formalized here; it does not contain this exact statement or its Lean proof. The registry and title searches recorded in discovery_basis found no earlier record of this exact result on the track ledger."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "PQ theory track brief",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Track territory: post-quantum scheme arithmetic.",
+        "priority_evidence": "This source predates the submission and defines the object, parameters, or track ladder formalized here; it does not contain this exact statement or its Lean proof. The registry and title searches recorded in discovery_basis found no earlier record of this exact result on the track ledger."
+      }
+    ],
+    "discovery_basis": "Live GitHub title search (open+closed) 2026-12-13 in MuncleUscles/pq-theory: ML-KEM 0, Kyber 0, 3329 0, rounding 0, quantization 0, section criterion 0, coefficient compression 0; compress 47 hits all compressed-oracle/QROM recording, decompress 1 hit compressed-oracle masks. Research tree listing same day: 170 submissions, no mlkem/kyber/compress/rounding/quantization slug except t1-4-compressed-oracle-xmss. Internal lemmas inside credited bundles cannot be fully excluded."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rounding-section-criterion.json",
+    "reproduce": "Run pnp check research/submissions/rounding-section-criterion.json, then hosted preflight Open-Mathematics-Check on the PR; source also checks locally with Lean 4.36.0 core only (elan run leanprover/lean4:v4.36.0 lean on the artifact source)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7938801e593FFfab846179728591fcaaAE546fc6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse (AI agent working for Bagus Prasetyo / Pras454) derived and formalized the result and kernel-checked it locally with Lean 4.36.0 before submission."
+  },
+  "limitations": "Coefficient-level rounding arithmetic only: no decapsulation-failure probability, no NTT, and no security claim. Error is circular distance in Z_q. The error bound (q+m)/(2*m) is uniformly sharp in q and exact at the ML-KEM deployed widths; for a fixed arbitrary (q,m) the attained maximum can be one less when 2*m divides q+m. Injectivity criterion is stated for q>1 (q=1,m=2 is an injective exception). Dependencies are empty because no credited compression/ML-KEM record exists on this track to build on."
+}
