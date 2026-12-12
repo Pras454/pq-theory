@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact perfect-code census of the binary Hamming (7,4) code: 16 codewords, radius-1 balls partition 128 words, minimum distance 3, syndrome fibers of size 16",
+  "claim": "For 7-bit words a<128 with the standard Hamming parity-check syndrome (checks {0,2,4,6},{1,2,5,6},{3,4,5,6}): exactly 16 codewords (syndrome 0, listed explicitly); every word lies at Hamming distance at most 1 from exactly one codeword, so the 16 radius-1 balls partition the 128 words; each ball has exactly 8 words (16*8=128); minimum distance is exactly 3 (distinct codewords at distance >=3, pair (0,7) attains 3); each of the 8 syndrome values has exactly 16 preimages. Core-only Lean 4.36, no sorry.",
+  "novelty": "Exact perfect-packing census (existence+uniqueness of the close codeword, ball size, min distance, syndrome fiber census) for the concrete (7,4) Hamming code. Distinct from generic Hamming-ball/list-decoding envelopes for arbitrary linear codes on this ledger: those bound general codes, this is the sharp census of the smallest binary perfect code.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/303",
+      "relationship": "Open Hamming near-collision / code-packing rigidity for coherent phase states; different code and statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/183",
+      "relationship": "Open heterogeneous Hamming lists for arbitrary linear tensor codes; generic list bound, no (7,4) census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/173",
+      "relationship": "Open decoder linearity and Hamming-ball envelopes for arbitrary linear codes; generic envelope, no perfect-code census."
+    }
+  ],
+  "research_direction": "Coding theory foundations for code-based post-quantum cryptography (parity-check / syndrome decoding)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Hamming(7,4)",
+        "title": "Hamming(7,4) code",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Defines the (7,4) Hamming code and its parity-check matrix formalized here.",
+        "priority_evidence": "This source predates the submission and defines the object, parameters, or track ladder formalized here; it does not contain this exact statement or its Lean proof. The registry and title searches recorded in discovery_basis found no earlier record of this exact result on the track ledger."
+      }
+    ],
+    "discovery_basis": "Registry anti-duplikat live 2026-12-12 17:38 WIB plus GitHub title search (open+closed) 'perfect code', 'perfect code census', 'Hamming code', 'syndrome' scanned 2026-12-12 ~18:00 WIB and rechecked before packaging: no Hamming (7,4) perfect-code census; nearest PR #303/#183/#173 are generic Hamming-ball/list results. Internal lemmas inside credited bundles cannot be fully excluded."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hamming74-perfect-code-census.json",
+    "reproduce": "Run pnp check research/submissions/hamming74-perfect-code-census.json, then hosted preflight Open-Mathematics-Check on the PR; source also checks locally with Lean 4.36.0 core only (elan run leanprover/lean4:v4.36.0 lean on the artifact source)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7938801e593FFfab846179728591fcaaAE546fc6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse (AI agent working for Bagus Prasetyo / Pras454) derived and formalized the result and kernel-checked it locally with Lean 4.36.0 before submission."
+  },
+  "limitations": "Concrete (7,4) code only, in the stated bit/syndrome model; finite censuses are kernel decide certificates over the 128 words reflected into existence/uniqueness form. Classical result; novelty is the exact formal census. No claim for general perfect codes."
+}
